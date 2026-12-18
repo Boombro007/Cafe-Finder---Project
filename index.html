@@ -1,20 +1,45 @@
-// the main file for this
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cafe Finder</title>
+  <title>Cafe Finder · Your next cozy cup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="hero">
+    <div class="cup" aria-hidden="true">
+      <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+      <div class="mug"><div class="handle"></div></div>
+      <div class="saucer"></div>
+    </div>
+    <h1>Find your next cozy cup</h1>
+    <p class="sub">Discover the cafes closest to you, nearest first.</p>
+
+    <div class="chips" role="group" aria-label="Search distance">
+      <button class="chip" data-radius="500">500 m</button>
+      <button class="chip" data-radius="1000">1 km</button>
+      <button class="chip active" data-radius="2000">2 km</button>
+      <button class="chip" data-radius="5000">5 km</button>
+    </div>
+
+    <button id="find-btn" class="primary">
+      <span class="pin" aria-hidden="true">📍</span> Find cafes near me
+    </button>
+  </header>
+
   <main>
-    <h1>☕ Cafe Finder</h1>
-    <p class="sub">Find the cafes closest to you.</p>
-    <button id="find-btn">Find cafes near me</button>
-    <p id="status" role="status"></p>
+    <p id="status" role="status" aria-live="polite"></p>
     <ul id="results"></ul>
   </main>
+
+  <footer>
+    Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
